@@ -65,7 +65,9 @@ export async function getScanResult(scanId: string): Promise<ScanEntry> {
 export async function getScanHistory(): Promise<ScanEntry[]> {
   const res = await fetch(`${BASE}/api/scan/history`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const data = await res.json();
+  // Handle both array and { scans: [] } shapes
+  return Array.isArray(data) ? data : (data.scans ?? []);
 }
 
 export function createSSEConnection(scanId: string): EventSource {

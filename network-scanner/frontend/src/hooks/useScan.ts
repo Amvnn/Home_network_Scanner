@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { startScan as apiStartScan, Finding, ScanSummary } from '../services/api';
+import { startScan as apiStartScan, getScanResult, Finding, ScanSummary } from '../services/api';
 import { useSSE } from './useSSE';
 
 export type ScanState = 'idle' | 'scanning' | 'complete' | 'error';
@@ -15,6 +15,7 @@ export interface UseScanReturn {
   error: string | null;
   startScan: (targetIP: string, depth: 'quick' | 'standard' | 'deep') => void;
   reset: () => void;
+  loadHistoricalScan: (scanId: string) => Promise<void>;
 }
 
 const DEFAULT_SUMMARY: ScanSummary = { critical: 0, high: 0, medium: 0, low: 0 };
@@ -84,6 +85,25 @@ export function useScan(): UseScanReturn {
     },
   });
 
+  const loadHistoricalScan = useCallback(async (id: string) => {
+    try {
+      const data = await getScanResult(id);
+      activeScanIdRef.current = null;
+      setScanId(data.scanId);
+      setScanState('complete');
+      setProgress(100);
+      setCurrentPhase('complete');
+      setFindings(data.findings);
+      setRiskScore(data.riskScore);
+      setSummary(data.summary);
+      setError(null);
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Failed to load scan';
+      setError(message);
+      setScanState('error');
+    }
+  }, []);
+
   return {
     scanState,
     scanId,
@@ -95,5 +115,6 @@ export function useScan(): UseScanReturn {
     error,
     startScan,
     reset,
+    loadHistoricalScan,
   };
 }

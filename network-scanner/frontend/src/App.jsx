@@ -11,7 +11,7 @@ const DEPTH_OPTIONS = [
   { value: 'deep',     label: 'Deep',     desc: 'Full port range' },
 ]
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 function ScanForm({ onStart, disabled }) {
   const [targetIP, setTargetIP] = useState('')
@@ -116,15 +116,25 @@ export default function App() {
     error,
     startScan,
     reset,
+    loadHistoricalScan,
   } = useScan()
+
+  const [historyRefreshKey, setHistoryRefreshKey] = useState(0)
 
   const isIdle     = scanState === 'idle'
   const isScanning = scanState === 'scanning'
   const isComplete = scanState === 'complete'
   const isError    = scanState === 'error'
 
+  // Refresh history whenever a scan completes
+  useEffect(() => {
+    if (scanState === 'complete') {
+      setHistoryRefreshKey((k) => k + 1)
+    }
+  }, [scanState])
+
   function handleViewResults(scan) {
-    // Re-load a historical scan by navigating — for now just scroll to top
+    loadHistoricalScan(scan.scanId)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -201,7 +211,7 @@ export default function App() {
 
         {/* Scan history — always visible */}
         <section style={{ ...cardStyle, marginTop: '1.5rem' }}>
-          <ScanHistory onViewResults={handleViewResults} />
+          <ScanHistory onViewResults={handleViewResults} refreshKey={historyRefreshKey} />
         </section>
 
       </main>
