@@ -1,0 +1,107 @@
+[
+  {
+    "vendor": "Netgear",
+    "model": "R7000",
+    "versionPattern": "V1\\.0\\.([0-9]|[0-9]{2})\\.",
+    "cve": "CVE-2021-45077",
+    "description": "Netgear R7000 firmware before 1.0.11.116 allows remote attackers to execute arbitrary code via a crafted request to the web management interface."
+  },
+  {
+    "vendor": "Netgear",
+    "model": "R6700",
+    "versionPattern": "V1\\.0\\.([0-3]\\d|[0-9])\\.",
+    "cve": "CVE-2020-27867",
+    "description": "Netgear R6700 firmware before 1.0.4.102 is vulnerable to command injection via the web management interface, allowing unauthenticated remote code execution."
+  },
+  {
+    "vendor": "Netgear",
+    "model": "DGN2200",
+    "versionPattern": "V1\\.0\\.[0-2]\\.",
+    "cve": "CVE-2017-6077",
+    "description": "Netgear DGN2200 devices allow remote code execution via shell metacharacters in the ping_IP field of the diagnostics page."
+  },
+  {
+    "vendor": "Linksys",
+    "model": "WRT54G",
+    "versionPattern": "v[1-4]\\.[0-9]",
+    "cve": "CVE-2014-8244",
+    "description": "Linksys WRT54G routers allow remote attackers to obtain sensitive information or cause a denial of service via a crafted SOAP request."
+  },
+  {
+    "vendor": "Linksys",
+    "model": "EA6500",
+    "versionPattern": "1\\.0\\.[0-9]\\.",
+    "cve": "CVE-2014-8243",
+    "description": "Linksys EA6500 firmware allows remote attackers to obtain the administrator password by reading the configuration backup file."
+  },
+  {
+    "vendor": "TP-Link",
+    "model": "TL-WR841N",
+    "versionPattern": "0\\.9\\.1\\.[0-9]",
+    "cve": "CVE-2018-11714",
+    "description": "TP-Link TL-WR841N devices allow unauthenticated remote attackers to cause a denial of service via a crafted HTTP request to the web management interface."
+  },
+  {
+    "vendor": "TP-Link",
+    "model": "Archer C7",
+    "versionPattern": "v[1-4]_[0-9]{6}",
+    "cve": "CVE-2020-35576",
+    "description": "TP-Link Archer C7 firmware allows a remote attacker to execute arbitrary OS commands via shell metacharacters in the ping or traceroute diagnostic functions."
+  },
+  {
+    "vendor": "TP-Link",
+    "model": "TL-WR940N",
+    "versionPattern": "3\\.16\\.[0-9]",
+    "cve": "CVE-2017-13772",
+    "description": "TP-Link TL-WR940N devices allow remote authenticated users to execute arbitrary commands via shell metacharacters in the ping address field."
+  },
+  {
+    "vendor": "D-Link",
+    "model": "DIR-615",
+    "versionPattern": "20\\.0[0-6]",
+    "cve": "CVE-2019-17621",
+    "description": "D-Link DIR-615 devices allow unauthenticated remote code execution via a stack-based buffer overflow in the UPnP service."
+  },
+  {
+    "vendor": "D-Link",
+    "model": "DIR-825",
+    "versionPattern": "1\\.[0-3]\\.",
+    "cve": "CVE-2020-25506",
+    "description": "D-Link DIR-825 firmware contains a command injection vulnerability in the ntp_sync.cgi endpoint that allows unauthenticated remote code execution."
+  },
+  {
+    "vendor": "D-Link",
+    "model": "DSL-2750B",
+    "versionPattern": "EU_[0-9]+\\.[0-9]+",
+    "cve": "CVE-2016-20017",
+    "description": "D-Link DSL-2750B devices allow unauthenticated remote command execution via the cli.cgi endpoint, exposing the router to full compromise."
+  },
+  {
+    "vendor": "ASUS",
+    "model": "RT-AC66U",
+    "versionPattern": "3\\.0\\.0\\.4_3[0-7][0-9]",
+    "cve": "CVE-2018-20334",
+    "description": "ASUS RT-AC66U firmware before 3.0.0.4.384 allows remote attackers to execute arbitrary commands via the apply.cgi endpoint without authentication."
+  },
+  {
+    "vendor": "ASUS",
+    "model": "RT-N10",
+    "versionPattern": "1\\.0\\.2\\.[0-5]",
+    "cve": "CVE-2014-2719",
+    "description": "ASUS RT-N10 routers allow remote attackers to bypass authentication and access the web management interface via a direct request to certain CGI scripts."
+  },
+  {
+    "vendor": "Cisco",
+    "model": "RV110W",
+    "versionPattern": "1\\.[0-2]\\.[0-9]\\.[0-9]+",
+    "cve": "CVE-2020-3331",
+    "description": "Cisco RV110W firmware contains a buffer overflow vulnerability in the web-based management interface that allows unauthenticated remote code execution."
+  },
+  {
+    "vendor": "Cisco",
+    "model": "RV320",
+    "versionPattern": "1\\.4\\.2\\.[0-9]+",
+    "cve": "CVE-2019-1652",
+    "description": "Cisco RV320 and RV325 routers allow authenticated remote attackers to inject and execute arbitrary commands with root privileges via the web management interface."
+  }
+]
